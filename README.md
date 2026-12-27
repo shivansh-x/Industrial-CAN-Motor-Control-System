@@ -89,8 +89,8 @@ The dashboard provides:
 - Motor angle monitoring
 - RPM vs Time visualization
 ## Dashboard
-![INDUSTRIDRIVE Dashboard]
-(Screenshot%202026-12-27%20152927.png)
+![INDUSTRIDRIVE Dashboard](Screenshot%202026-12-27%20152927.png)
+
 Project Objective
 
 The objective of INDUSTRIDRIVE is to develop an embedded motor control platform combining closed-loop motor control, encoder feedback, CAN-based communication and Wi-Fi-based remote monitoring.
