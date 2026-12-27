@@ -128,7 +128,19 @@ flowchart LR
 - CAN Command ID: 0x200
 - CAN Telemetry ID: 0x123
 - Wireless Communication: Wi-Fi
- 
+
+ ## Key Features
+- STM32-based motor control
+- Closed-loop PID speed control
+- Encoder-based RPM measurement
+- Forward, Reverse and Stop commands
+- Angle-based motor control
+- CAN communication at 500 kbps
+- ESP32-based Wi-Fi connectivity
+- Real-time web dashboard
+- Live RPM, Angle, PWM and Encoder Count monitoring
+- RPM vs Time visualization
+  
 Project Objective
 
 The objective of INDUSTRIDRIVE is to develop an embedded motor control platform combining closed-loop motor control, encoder feedback, CAN-based communication and Wi-Fi-based remote monitoring.
