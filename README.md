@@ -90,7 +90,26 @@ The dashboard provides:
 - RPM vs Time visualization
 ## Dashboard
 ![INDUSTRIDRIVE Dashboard](Screenshot%202026-12-27%20152927.png)
+## System Architecture
 
+```mermaid
+flowchart LR
+    A[STM32 Nucleo-F446RE]
+    B[TB6612FNG Motor Driver]
+    C[Encoder Motor]
+    D[CAN Bus]
+    E[ESP32]
+    F[Wi-Fi]
+    G[Web Dashboard]
+
+    A --> B
+    B --> C
+    C -->|Encoder Feedback| A
+    A <-->|CAN Communication| D
+    D <-->|CAN Communication| E
+    E <-->|Wi-Fi| F
+    F <-->|Monitoring and Commands| G 
+    ```
 Project Objective
 
 The objective of INDUSTRIDRIVE is to develop an embedded motor control platform combining closed-loop motor control, encoder feedback, CAN-based communication and Wi-Fi-based remote monitoring.
