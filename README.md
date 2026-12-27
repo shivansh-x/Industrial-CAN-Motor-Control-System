@@ -108,8 +108,8 @@ flowchart LR
     A -->|CAN Communication| D
     D -->|CAN Communication| E
     E -->|Wi-Fi| F
-    F -->|Monitoring and Commands| G ```
-    
+    F -->|Monitoring and Commands| G    
+```
 Project Objective
 
 The objective of INDUSTRIDRIVE is to develop an embedded motor control platform combining closed-loop motor control, encoder feedback, CAN-based communication and Wi-Fi-based remote monitoring.
