@@ -161,7 +161,28 @@ flowchart LR
 5. Encoder provides motor feedback to STM32.
 6. STM32 sends motor telemetry to ESP32 through CAN.
 7. ESP32 updates the live dashboard with motor data.
-   
+## Pin Configuration
+
+### STM32 Nucleo-F446RE
+
+| Function | STM32 Pin |
+|---|---|
+| Motor PWM | PA6 |
+| Motor Direction 1 | PB0 |
+| Motor Direction 2 | PB1 |
+| Motor Driver STBY | PB2 |
+| Encoder Channel A | PA0 |
+| Encoder Channel B | PA1 |
+| CAN RX | PA11 |
+| CAN TX | PA12 |
+
+### ESP32
+
+| Function | ESP32 Pin |
+|---|---|
+| CAN TX | GPIO 21 |
+| CAN RX | GPIO 22 | 
+
 Project Objective
 
 The objective of INDUSTRIDRIVE is to develop an embedded motor control platform combining closed-loop motor control, encoder feedback, CAN-based communication and Wi-Fi-based remote monitoring.
