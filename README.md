@@ -153,6 +153,15 @@ flowchart LR
 - HTML, CSS and JavaScript
 - Git and GitHub
 
+## How It Works
+1. User sends motor commands through the web dashboard.
+2. ESP32 receives commands over Wi-Fi.
+3. ESP32 transmits commands to STM32 through CAN bus.
+4. STM32 processes commands and controls the motor using PID.
+5. Encoder provides motor feedback to STM32.
+6. STM32 sends motor telemetry to ESP32 through CAN.
+7. ESP32 updates the live dashboard with motor data.
+   
 Project Objective
 
 The objective of INDUSTRIDRIVE is to develop an embedded motor control platform combining closed-loop motor control, encoder feedback, CAN-based communication and Wi-Fi-based remote monitoring.
