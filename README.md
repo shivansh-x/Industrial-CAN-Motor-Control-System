@@ -140,7 +140,19 @@ flowchart LR
 - Real-time web dashboard
 - Live RPM, Angle, PWM and Encoder Count monitoring
 - RPM vs Time visualization
-  
+
+## Software & Tools
+- STM32CubeIDE
+- STM32CubeMX
+- Arduino IDE
+- Embedded C / C++
+- STM32 HAL Library
+- ESP32 Arduino Framework
+- CAN Protocol
+- PID Control
+- HTML, CSS and JavaScript
+- Git and GitHub
+
 Project Objective
 
 The objective of INDUSTRIDRIVE is to develop an embedded motor control platform combining closed-loop motor control, encoder feedback, CAN-based communication and Wi-Fi-based remote monitoring.
