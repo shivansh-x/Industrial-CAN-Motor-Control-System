@@ -110,6 +110,25 @@ flowchart LR
     E -->|Wi-Fi| F
     F -->|Monitoring and Commands| G    
 ```
+## Hardware Components
+
+| Component | Model |
+|---|---|
+| Main Controller | STM32 Nucleo-F446RE |
+| Wireless Controller | ESP32-WROOM |
+| Motor Driver | TB6612FNG |
+| Motor | 6V Encoder Motor |
+| CAN Transceiver | TJA1050 |
+| Power Supply | 3S Battery with BMS |
+| Buck Converter | XL4015 |
+
+## Communication
+
+- CAN Bus: 500 kbps
+- CAN Command ID: 0x200
+- CAN Telemetry ID: 0x123
+- Wireless Communication: Wi-Fi
+ 
 Project Objective
 
 The objective of INDUSTRIDRIVE is to develop an embedded motor control platform combining closed-loop motor control, encoder feedback, CAN-based communication and Wi-Fi-based remote monitoring.
