@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAN-Drive Dashboard</title>
+<style>
+  body { font-family: sans-serif; background: #0f172a; color: #fff; text-align: center; padding: 15px; }
+  .box { max-width: 450px; margin: auto; background: #1e293b; padding: 15px; border-radius: 12px; margin-bottom: 12px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .val { font-size: 28px; font-weight: bold; color: #38bdf8; }
+  input { padding: 10px; border-radius: 6px; border: none; text-align: center; font-size: 16px; }
+  button { padding: 12px; border: none; border-radius: 8px; color: #fff; font-weight: bold; cursor: pointer; margin: 4px; font-size: 15px; }
+  .g { background: #22c55e; } .b { background: #3b82f6; } .r { background: #ef4444; width: 92%; } .o { background: #f59e0b; width: 92%; }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h3>⚡ CAN-Drive Live Control</h3>
+  <input type="text" id="ip" placeholder="ESP32 IP (e.g. 192.168.43.105)">
+  <button class="b" onclick="connect()">Connect</button>
+  <p id="status" style="color:#94a3b8; font-size:13px;">Disconnected</p>
+</div>
+
+<div class="box grid">
+  <div><small>SPEED (RPM)</small><div class="val" id="rpm">0</div></div>
+  <div><small>ANGLE (DEG)</small><div class="val" id="deg">0°</div></div>
+  <div><small>MOTOR PWM</small><div class="val" id="pwm">0</div></div>
+  <div><small>ENCODER COUNT</small><div class="val" id="cnt">0</div></div>
+</div>
+
+<div class="box">
+  <small>TARGET SPEED: <b id="sVal">100</b> RPM</small><br>
+  <input type="range" min="30" max="220" value="100" style="width:90%" oninput="sVal.innerText=this.value" onchange="api('/spd?v='+this.value)"><br>
+  <button class="g" style="width:44%" onclick="api('/cmd?c=F')">▶ FORWARD</button>
+  <button class="b" style="width:44%" onclick="api('/cmd?c=R')">◀ REVERSE</button><br>
+  <button class="r" onclick="api('/cmd?c=S')">■ STOP</button>
+</div>
+
+<div class="box">
+  <input type="number" id="dIn" value="360" style="width:85%"><br><br>
+  <button class="g" style="width:44%" onclick="api('/deg?d=1&v='+dIn.value)">↻ FWD DEG</button>
+  <button class="b" style="width:44%" onclick="api('/deg?d=2&v='+dIn.value)">↺ REV DEG</button><br>
+  <button class="o" onclick="api('/cmd?c=Z')">⌂ RETURN TO HOME (0°)</button>
+</div>
+
+<script>
+  let baseUrl = "", timer = null;
+  function connect() {
+    baseUrl = "http://" + document.getElementById("ip").value.trim();
+    document.getElementById("status").innerText = "Connected to " + baseUrl;
+    document.getElementById("status").style.color = "#22c55e";
+    if (timer) clearInterval(timer);
+    timer = setInterval(() => {
+      fetch(baseUrl + "/data").then(r => r.json()).then(d => {
+        rpm.innerText = d.rpm;
+        deg.innerText = d.deg + "°";
+        pwm.innerText = d.pwm;
+        cnt.innerText = d.cnt;
+      }).catch(() => {});
+    }, 400);
+  }
+  function api(path) { if (baseUrl) fetch(baseUrl + path); }
+</script>
+</body>
+</html>
